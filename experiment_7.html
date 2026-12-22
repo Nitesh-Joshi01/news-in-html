@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Website</title>
+  <style>
+    .navigation{
+       
+        padding: 10px;
+        display: inline;
+    }
+    .nav{
+        margin: 5px;
+        background-color: rgb(152, 230, 232);
+        display: inline-block;
+    }
+    .heading{
+              background-color: rgb(98, 109, 109); 
+              height: 50px;
+              padding-top: 25px;
+            text-align: center;
+    }
+    .user-actions{
+       
+        padding: 10px;
+        display: inline;
+    }
+    .action{
+        margin: 5px;
+        background-color: rgb(106, 234, 106);
+        display: inline-block;
+        @media screen {max-width: 600px;
+
+    }
+}
+  </style>
+</head>
+<body>
+    <h2 class="heading">My Website Navigation</h2>
+    <div class="navigation">
+      <div class="nav"><a href="index.html">Home</a></div> 
+      <div class="nav"> <a href="about.html">About</a></div>
+      <div class="nav"><a href="services.html">Services</a></div> 
+      <div class="nav"><a href="contact.html">Contact</a></div>
+    </div>
+    <br>
+    <div class="user-actions">
+        <div class="action">    <a href="dashboard.html">Dashboard</a></div>
+        <div class="action">   <a href="profile.html">Profile</a></div>
+        <div class="action">   <a href="messages.html">Messages</a></div>
+        <div class="action">  <a href="logout.html">Logout</a></div>
+    </div>
+</body>
