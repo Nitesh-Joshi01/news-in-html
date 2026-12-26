@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NijoKart - Online Store</title>
+    <style>
+        /* Basic Page Setup */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f8;
+            color: #222222;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 1. Top Navigation Bar (Flexbox) */
+        .navbar {
+            background-color: #131921;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 25px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #febd69;
+        }
+
+        .search-box {
+            display: flex;
+            width: 45%;
+            min-width: 220px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 14px;
+        }
+
+        .search-box button {
+            background-color: #febd69;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 0 4px 4px 0;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #febd69;
+        }
+
+        /* 2. Category Menu Bar */
+        .menu-bar {
+            background: linear-gradient(90deg, #1a2a6c, #b21f1f);
+            color: white;
+            display: flex;
+            gap: 25px;
+            padding: 10px 25px;
+            font-size: 14px;
+            flex-wrap: wrap;
+        }
+
+        .menu-bar a:hover {
+            text-decoration: underline;
+        }
+
+        /* 3. Hero Banner */
+        .banner {
+            background: linear-gradient(135deg, #ff6a00, #ee0979);
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .banner h1 {
+            margin: 0 0 10px 0;
+            font-size: 32px;
+        }
+
+        .banner p {
+            margin: 0 0 20px 0;
+            font-size: 16px;
+        }
+
+        .banner-btn {
+            background-color: #febd69;
+            color: #131921;
+            padding: 10px 22px;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+        /* 4. Main Container */
+        .container {
+            max-width: 1150px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        .section-heading {
+            font-size: 22px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #cccccc;
+            padding-bottom: 6px;
+        }
+
+        /* 5. Flexbox Grid for Categories & Products */
+        .flex-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background-color: white;
+            border: 1px solid #dddddd;
+            border-radius: 6px;
+            padding: 18px;
+            width: 230px;
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .card h3 {
+            margin: 10px 0 8px 0;
+            font-size: 18px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #555555;
+            margin: 6px 0;
+        }
+
+        .icon-box {
+            background-color: #eef3f8;
+            font-size: 42px;
+            padding: 25px 0;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 19px;
+            font-weight: bold;
+            color: #131921;
+            margin: 10px 0;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #888888;
+            font-size: 13px;
+            font-weight: normal;
+        }
+
+        .buy-btn {
+            background-color: #ffd814;
+            border: 1px solid #f0c14b;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .buy-btn:hover {
+            background-color: #f7ca00;
+        }
+
+        /* 6. Footer */
+        .footer {
+            background-color: #232f3e;
+            color: white;
+            padding: 30px 20px 15px 20px;
+            margin-top: 40px;
+        }
+
+        .footer-row {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 10px;
+            color: #febd69;
+        }
+
+        .footer-col p {
+            margin: 6px 0;
+            font-size: 14px;
+            color: #dddddd;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #3a4553;
+            margin-top: 25px;
+            padding-top: 15px;
+            font-size: 13px;
+            color: #cccccc;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <div class="navbar">
+        <div class="logo">NijoKart</div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search for electronics, books, fashion...">
+            <button>Search</button>
+        </div>
+
+        <div class="nav-links">
+            <a href="#login">Hello, Sign In</a>
+            <a href="#orders">Orders</a>
+            <a href="#cart">Cart (2)</a>
+        </div>
+    </div>
+
+    <!-- Sub Menu -->
+    <div class="menu-bar">
+        <a href="#">All</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Today's Deals</a>
+        <a href="#products">Electronics</a>
+        <a href="#products">Books</a>
+        <a href="#footer">Customer Service</a>
+    </div>
+
+    <!-- Hero Banner -->
+    <div class="banner">
+        <h1>Welcome to NijoKart</h1>
+        <p>Best deals on Electronics, Study Essentials, Fashion, and Daily Needs</p>
+        <a href="#products" class="banner-btn">Shop Now</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- Category Section -->
+        <h2 class="section-heading" id="categories">Shop by Category</h2>
+        <div class="flex-row">
+            <div class="card">
+                <div class="icon-box">💻</div>
+                <h3>Electronics</h3>
+                <p>Laptops, Headphones & Accessories</p>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">👕</div>
+                <h3>Fashion</h3>
+                <p>Casual Wear, Shoes & Backpacks</p>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">📚</div>
+                <h3>Books</h3>
+                <p>Coding, Academic & Self-Help</p>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">🏠</div>
+                <h3>Home & Kitchen</h3>
+                <p>Bottles, Lamps & Desk Organizers</p>
+            </div>
+        </div>
+
+        <!-- Featured Products Section -->
+        <h2 class="section-heading" id="products">Featured Products</h2>
+        <div class="flex-row">
+            <div class="card">
+                <div class="icon-box">📱</div>
+                <h3>Nova X1 Smartphone</h3>
+                <p>128GB Storage, 50MP Camera</p>
+                <div class="price">₹14,999 <span class="old-price">₹18,999</span></div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">🎧</div>
+                <h3>BassPro Headphones</h3>
+                <p>Wireless Bluetooth, 30hr Battery</p>
+                <div class="price">₹1,799 <span class="old-price">₹2,999</span></div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">⌚</div>
+                <h3>FitPulse Smartwatch</h3>
+                <p>Heart Rate Monitor & Step Tracker</p>
+                <div class="price">₹2,499 <span class="old-price">₹4,499</span></div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">🎒</div>
+                <h3>Urban Laptop Bag</h3>
+                <p>Water-Resistant, Fits 15.6" Laptop</p>
+                <div class="price">₹999 <span class="old-price">₹1,599</span></div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">⌨️</div>
+                <h3>Wireless Keyboard</h3>
+                <p>Slim Design, Silent Keys</p>
+                <div class="price">₹1,199 <span class="old-price">₹1,799</span></div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">👟</div>
+                <h3>AeroRun Sports Shoes</h3>
+                <p>Lightweight & Breathable Mesh</p>
+                <div class="price">₹1,499 <span class="old-price">₹2,499</span></div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">📖</div>
+                <h3>HTML & CSS Guide</h3>
+                <p>Beginner to Project Handbook</p>
+                <div class="price">₹499 <span class="old-price">₹699</span></div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">☕</div>
+                <h3>Steel Coffee Mug</h3>
+                <p>Insulated Hot & Cold (450ml)</p>
+                <div class="price">₹599 <span class="old-price">₹899</span></div>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer" id="footer">
+        <div class="footer-row">
+            <div class="footer-col">
+                <h4>Get to Know Us</h4>
+                <p>About NijoKart</p>
+                <p>Careers</p>
+                <p>Our Stores</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Customer Help</h4>
+                <p>Your Account</p>
+                <p>Track Order</p>
+                <p>Returns & Refunds</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Connect With Us</h4>
+                <p>Instagram</p>
+                <p>Facebook</p>
+                <p>support@NijoKart.example</p>
+            </div>
+        </div>
+
+        <div class="copyright">
+            © 2026 Nijojart | Web Designing Workshop Project | Nitesh Joshi {2026B15310192}
+        </div>
+    </div>
+
+</body>
+</html>
